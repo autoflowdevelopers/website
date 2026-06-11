@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FiveStar — Auto Flow Developers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --magenta: #BC00DD;
+      --blue: #2589BD;
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray-100: #f5f5f5;
+      --gray-200: #e8e8e8;
+      --gray-400: #888;
+      --nav-height: 72px;
+      --logo-artboard: 2000;
+      --logo-art-top: 842;
+      --logo-art-left: 111;
+      --logo-art-height: 361;
+      --logo-art-width: 1819;
+      --radius: 16px;
+      --radius-pill: 999px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 16px 48px rgba(188, 0, 221, 0.15);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 500;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ─── NAV ─── */
+    .nav-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 16px 24px;
+      transform: translateY(-100%);
+      opacity: 0;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .nav-wrapper.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow);
+    }
+
+    .logo-slot {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-frame {
+      display: block;
+      overflow: hidden;
+      line-height: 0;
+      flex-shrink: 0;
+      height: var(--logo-visible-h);
+      width: calc(var(--logo-visible-h) * var(--logo-art-width) / var(--logo-art-height));
+    }
+
+    .logo-frame--nav {
+      --logo-visible-h: 48px;
+    }
+
+    .logo-frame--footer {
+      --logo-visible-h: 56px;
+    }
+
+    .logo-img {
+      display: block;
+      width: auto;
+      max-width: none;
+      height: calc(var(--logo-visible-h) * var(--logo-artboard) / var(--logo-art-height));
+      margin-top: calc(var(--logo-visible-h) * var(--logo-art-top) / var(--logo-art-height) * -1);
+      margin-left: calc(var(--logo-visible-h) * var(--logo-art-left) / var(--logo-art-height) * -1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: linear-gradient(135deg, rgba(188, 0, 221, 0.12), rgba(37, 137, 189, 0.08));
+      color: var(--magenta);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background var(--transition);
+    }
+
+    .hamburger:hover {
+      background: rgba(188, 0, 221, 0.08);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(320px, 85vw);
+      height: 100vh;
+      background: var(--black);
+      z-index: 999;
+      padding: 100px 32px 32px;
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .mobile-menu.open {
+      right: 0;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 16px 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: color var(--transition), padding-left var(--transition);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--magenta);
+      padding-left: 8px;
+    }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .menu-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 32px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--magenta);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--white);
+    }
+
+    .btn-lg {
+      padding: 18px 40px;
+      font-size: 1.0625rem;
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 100px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 48px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 16px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 24px 80px;
+      background: linear-gradient(160deg, var(--magenta) 0%, #d966e8 35%, #f0c4f5 60%, var(--white) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5.5vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 20px;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-content p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone-mockup {
+      width: 280px;
+      background: var(--black);
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .phone-screen {
+      background: #1a1a1a;
+      border-radius: 28px;
+      padding: 24px 20px;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-header {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .phone-header span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .message-bubble {
+      background: var(--magenta);
+      color: var(--white);
+      padding: 14px 18px;
+      border-radius: 18px 18px 4px 18px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      max-width: 90%;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: bubbleIn 0.5s ease forwards;
+    }
+
+    .message-bubble:nth-child(2) { animation-delay: 0s; }
+    .message-bubble:nth-child(3) { animation-delay: 1.5s; }
+    .message-bubble:nth-child(4) { animation-delay: 3s; }
+
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      width: fit-content;
+      margin-top: auto;
+      opacity: 0;
+      animation: bubbleIn 0.3s ease 4.5s forwards;
+    }
+
+    .typing-indicator span {
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      animation: typingDot 1.2s ease infinite;
+      animation-delay: 4.5s;
+    }
+
+    .typing-indicator span:nth-child(2) { animation-delay: 4.7s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 4.9s; }
+
+    @keyframes typingDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .stars-row {
+      display: flex;
+      gap: 4px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .star {
+      color: #FFD700;
+      font-size: 1.25rem;
+      opacity: 0;
+      animation: starPop 0.4s ease forwards;
+    }
+
+    .star:nth-child(1) { animation-delay: 5.8s; }
+    .star:nth-child(2) { animation-delay: 6s; }
+    .star:nth-child(3) { animation-delay: 6.2s; }
+    .star:nth-child(4) { animation-delay: 6.4s; }
+    .star:nth-child(5) { animation-delay: 6.6s; }
+
+    @keyframes starPop {
+      from { opacity: 0; transform: scale(0); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ─── FEATURES ─── */
+    .features {
+      background: var(--gray-100);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border: 1px solid var(--gray-200);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(188, 0, 221, 0.3);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(37, 137, 189, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--blue);
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.9375rem;
+      color: #444;
+      line-height: 1.55;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .testimonials .section-title {
+      color: var(--white);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(188, 0, 221, 0.4);
+      box-shadow: 0 0 32px rgba(188, 0, 221, 0.12);
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-stars span {
+      color: var(--magenta);
+      font-size: 1.125rem;
+    }
+
+    .testimonial-card blockquote {
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 24px;
+      font-style: normal;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .testimonial-author {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .testimonial-author strong {
+      color: var(--white);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* ─── CTA ─── */
+    .cta {
+      background: linear-gradient(160deg, var(--magenta) 0%, #d966e8 40%, var(--white) 100%);
+      text-align: center;
+      padding: 120px 24px;
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 32px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-trust {
+      margin-top: 20px;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 64px 24px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: start;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand p {
+      margin-top: 16px;
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 320px;
+      line-height: 1.55;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.6);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--magenta);
+    }
+
+    .footer-bottom {
+      padding-top: 32px;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* ─── ABOUT & CONTACT (anchor targets) ─── */
+    .about-contact {
+      background: var(--white);
+      padding: 80px 24px;
+    }
+
+    .about-contact .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .about-contact h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .about-contact p {
+      font-size: 0.9375rem;
+      color: #444;
+      line-height: 1.65;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .contact-info a {
+      color: var(--blue);
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+
+    .contact-info a:hover {
+      color: var(--magenta);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .phone-mockup {
+        width: 240px;
+      }
+
+      .phone-screen {
+        min-height: 340px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .about-contact .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-frame--nav {
+        --logo-visible-h: 40px;
+      }
+
+      .logo-frame--footer {
+        --logo-visible-h: 44px;
+      }
+
+      section {
+        padding: 72px 20px;
+      }
+
+      .hero {
+        padding: 100px 20px 60px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <div class="nav-wrapper" id="navWrapper">
+    <nav class="nav">
+      <a href="#home" class="logo-slot">
+        <span class="logo-frame logo-frame--nav">
+          <img src="assets/AutoFlowDevelopers_Logo.png" alt="Auto Flow Developers" class="logo-img">
+        </span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#home" class="mobile-link">Home</a></li>
+      <li><a href="#testimonials" class="mobile-link">Testimonials</a></li>
+      <li><a href="#about" class="mobile-link">About Us</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-content reveal">
+        <span class="pill">AI-Powered Review Automation</span>
+        <h1>Turn every job into a 5-star review.</h1>
+        <p>FiveStar automatically follows up with your customers so you never have to chase a review again.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Get Started</a>
+          <a href="#features" class="btn btn-ghost">See How It Works</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-header">
+              <span>FiveStar</span>
+            </div>
+            <div class="message-bubble">Hi Mike! Thanks for choosing us for your AC repair today. Mind leaving a quick review?</div>
+            <div class="message-bubble">It takes 30 seconds and helps us a ton 🙏</div>
+            <div class="message-bubble">Here's your link: review.fivestar.io/mike</div>
+            <div class="typing-indicator">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="stars-row">
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title reveal">Everything you need. Nothing you don't.</h2>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Automated follow-up texts</h3>
+          <p>After every job, FiveStar sends a friendly text on your behalf — no manual work, no forgotten customers.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <h3>Captures phone numbers on-site</h3>
+          <p>Collect the customer's number right when the job is done. FiveStar handles the rest from there.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h3>Personalized review links</h3>
+          <p>Each message includes a direct link to your Google review page — personalized with the customer's name.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Works for any home service</h3>
+          <p>HVAC, plumbing, electrical, handyman — if you show up at a customer's door, FiveStar works for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h2 class="section-title reveal">Trusted by local pros.</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <blockquote>"I used to beg customers for reviews. Now they just show up. FiveStar paid for itself in the first week."</blockquote>
+          <div class="testimonial-author">
+            <strong>John M.</strong>
+            HVAC Owner, Dallas TX
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <blockquote>"We went from 12 Google reviews to 47 in two months. My crew doesn't do anything different — FiveStar handles it all."</blockquote>
+          <div class="testimonial-author">
+            <strong>Sarah K.</strong>
+            Plumbing Company Owner, Phoenix AZ
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <blockquote>"Setup took five minutes. I was skeptical, but the texts sound like they came from me. Customers actually respond."</blockquote>
+          <div class="testimonial-author">
+            <strong>David R.</strong>
+            Electrician, Nashville TN
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta reveal" id="cta">
+    <div class="container">
+      <h2>Ready to fill your inbox with 5-star reviews?</h2>
+      <a href="#contact" class="btn btn-primary btn-lg">Start Free Trial</a>
+      <p class="cta-trust">No contracts. No tech headaches. Just results.</p>
+    </div>
+  </section>
+
+  <!-- About & Contact -->
+  <section class="about-contact" id="about">
+    <div class="container">
+      <div class="reveal">
+        <h2 id="about-heading">About Us</h2>
+        <p>Auto Flow Developers builds tools that help home service businesses grow without adding work. FiveStar is our flagship product — built by people who understand what it's like to finish a job and wonder if the customer will ever leave a review.</p>
+      </div>
+      <div class="reveal" id="contact">
+        <h2>Contact</h2>
+        <p>Ready to get started or have questions? Reach out — we respond fast.</p>
+        <div class="contact-info">
+          <a href="mailto:autoflowdevelopers@gmail.com">autoflowdevelopers@gmail.com</a>
+          <a href="tel:+18327272600">832-727-2600</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="logo-slot">
+            <span class="logo-frame logo-frame--footer">
+              <img src="assets/AutoFlowDevelopers_Logo.png" alt="Auto Flow Developers" class="logo-img">
+            </span>
+          </a>
+          <p>We help home service businesses automate the follow-up work that grows their reputation.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Auto Flow Developers. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll reveal
+    const navWrapper = document.getElementById('navWrapper');
+    let navShown = false;
+
+    function handleNavScroll() {
+      if (window.scrollY > 60 && !navShown) {
+        navWrapper.classList.add('visible');
+        navShown = true;
+      } else if (window.scrollY <= 60 && navShown) {
+        navWrapper.classList.remove('visible');
+        navShown = false;
+      }
+    }
+
+    // Show nav immediately if not at top on load
+    if (window.scrollY > 60) {
+      navWrapper.classList.add('visible');
+      navShown = true;
+    }
+
+    window.addEventListener('scroll', handleNavScroll, { passive: true });
+
+    // Hero parallax gradient shift
+    const hero = document.querySelector('.hero');
+    window.addEventListener('scroll', () => {
+      const scroll = window.scrollY;
+      const heroHeight = hero.offsetHeight;
+      if (scroll < heroHeight) {
+        const progress = scroll / heroHeight;
+        hero.style.background = `linear-gradient(${160 + progress * 20}deg, #BC00DD 0%, #d966e8 ${35 - progress * 10}%, #f0c4f5 ${60 - progress * 20}%, #ffffff 100%)`;
+      }
+    }, { passive: true });
+
+    // Scroll-triggered reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.closest('.features-grid, .testimonials-grid')
+            ? [...entry.target.parentElement.children].indexOf(entry.target) * 100
+            : 0;
+          setTimeout(() => entry.target.classList.add('visible'), delay);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMenu(open) {
+      hamburger.classList.toggle('open', open);
+      mobileMenu.classList.toggle('open', open);
+      menuOverlay.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      toggleMenu(!mobileMenu.classList.contains('open'));
+    });
+
+    menuOverlay.addEventListener('click', () => toggleMenu(false));
+    mobileLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id], div[id="contact"]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 120;
+        if (window.scrollY >= top) {
+          current = section.getAttribute('id') || 'contact';
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    }, { passive: true });
+
+    // Loop phone animation
+    function restartPhoneAnimation() {
+      const animated = document.querySelectorAll('.phone-screen .message-bubble, .phone-screen .typing-indicator, .phone-screen .star');
+      animated.forEach(el => {
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      });
+    }
+
+    setInterval(restartPhoneAnimation, 9000);
+  </script>
+</body>
+</html>
