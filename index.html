@@ -242,7 +242,7 @@
       font-weight: 700;
       cursor: pointer;
       border: 2px solid transparent;
-      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
     }
 
     .btn:hover {
@@ -264,14 +264,17 @@
     }
 
     .btn-ghost {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.14);
       color: var(--white);
-      border-color: rgba(255, 255, 255, 0.5);
+      border: 2.5px solid var(--white);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.28);
       border-color: var(--white);
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.2);
     }
 
     .btn-lg {
@@ -502,7 +505,7 @@
 
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
@@ -758,6 +761,10 @@
         min-height: 340px;
       }
 
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
       .nav-links {
         display: none;
       }
@@ -884,28 +891,21 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
           <h3>Automated follow-up texts</h3>
-          <p>After every job, FiveStar sends a friendly text on your behalf — no manual work, no forgotten customers.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          </div>
-          <h3>Captures phone numbers on-site</h3>
-          <p>Collect the customer's number right when the job is done. FiveStar handles the rest from there.</p>
+          <p>After every job, FiveStar sends a friendly text on your behalf — sit back and let the reviews roll in.</p>
         </div>
         <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </div>
           <h3>Personalized review links</h3>
-          <p>Each message includes a direct link to your Google review page — personalized with the customer's name.</p>
+          <p>Each message includes a direct link to your preffered review platform. Google? Yelp? Thumbtack? We've got you covered.</p>
         </div>
         <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </div>
-          <h3>Works for any home service</h3>
-          <p>HVAC, plumbing, electrical, handyman — if you show up at a customer's door, FiveStar works for you.</p>
+          <h3>Works for any type of business</h3>
+          <p>We work with you personally to get you set up and running. You're great at what you do — let's make sure the world knows it.</p>
         </div>
       </div>
     </div>
@@ -914,36 +914,36 @@
   <!-- Testimonials -->
   <section class="testimonials" id="testimonials">
     <div class="container">
-      <h2 class="section-title reveal">Trusted by local pros.</h2>
+      <h2 class="section-title reveal">Don't just take our word for it.</h2>
       <div class="testimonials-grid">
         <div class="testimonial-card reveal">
           <div class="testimonial-stars">
             <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
           </div>
-          <blockquote>"I used to beg customers for reviews. Now they just show up. FiveStar paid for itself in the first week."</blockquote>
+          <blockquote>"I was skeptical at first, but I'm blown away by the results. I went from 5 reviews to 85 in a month."</blockquote>
           <div class="testimonial-author">
             <strong>John M.</strong>
-            HVAC Owner, Dallas TX
+            HVAC Owner, Spring TX
           </div>
         </div>
         <div class="testimonial-card reveal">
           <div class="testimonial-stars">
             <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
           </div>
-          <blockquote>"We went from 12 Google reviews to 47 in two months. My crew doesn't do anything different — FiveStar handles it all."</blockquote>
+          <blockquote>"I'm usually pretty strict about spending money on tools, but this was so cheap to pass up. Credibility comes from reviews and I was shocked at how many customers just needed a simple text"</blockquote>
           <div class="testimonial-author">
-            <strong>Sarah K.</strong>
-            Plumbing Company Owner, Phoenix AZ
+            <strong>Rupal M.</strong>
+            Preserve Physical Therapy, Tomball TX
           </div>
         </div>
         <div class="testimonial-card reveal">
           <div class="testimonial-stars">
             <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
           </div>
-          <blockquote>"Setup took five minutes. I was skeptical, but the texts sound like they came from me. Customers actually respond."</blockquote>
+          <blockquote>"Five stars for FiveStar"</blockquote>
           <div class="testimonial-author">
-            <strong>David R.</strong>
-            Electrician, Nashville TN
+            <strong>Abani P.</strong>
+            IT Services, The Woodlands TX
           </div>
         </div>
       </div>
@@ -970,8 +970,8 @@
         <h2>Contact</h2>
         <p>Ready to get started or have questions? Reach out — we respond fast.</p>
         <div class="contact-info">
-          <a href="mailto:autoflowdevelopers@gmail.com">autoflowdevelopers@gmail.com</a>
-          <a href="tel:+18327272600">832-727-2600</a>
+          <a href="mailto:autoflowdevelopers@gmail.com">Email: autoflowdevelopers@gmail.com</a>
+          <a href="tel:+18327272600">Text: 832-727-2600</a>
         </div>
       </div>
     </div>
