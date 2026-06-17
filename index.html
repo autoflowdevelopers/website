@@ -691,6 +691,37 @@
       color: rgba(255, 255, 255, 0.35);
     }
 
+    .footer-sms {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      padding: 16px 20px;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+    }
+
+    .footer-legal {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-legal a {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.45);
+      transition: color var(--transition);
+    }
+
+    .footer-legal a:hover {
+      color: var(--magenta);
+    }
+
     /* ─── ABOUT & CONTACT (anchor targets) ─── */
     .about-contact {
       background: var(--white);
@@ -997,7 +1028,12 @@
         </ul>
       </div>
       <div class="footer-bottom">
-        © 2025 Auto Flow Developers. All rights reserved.
+        <p class="footer-sms">By providing your phone number, you agree to receive SMS messages from FiveStar and participating businesses. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help.</p>
+        <nav class="footer-legal" aria-label="Legal">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms &amp; Conditions</a>
+        </nav>
+        <p>© 2025 Auto Flow Developers. All rights reserved.</p>
       </div>
     </div>
   </footer>
