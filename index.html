@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FiveStar — Auto Flow Developers</title>
+  <title>Houston Review Automations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -90,6 +90,39 @@
       display: flex;
       align-items: center;
       flex-shrink: 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      flex-shrink: 0;
+      display: block;
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 0.9375rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--black);
+      white-space: nowrap;
+    }
+
+    .brand-lockup--footer .brand-mark {
+      width: 38px;
+      height: 38px;
+    }
+
+    .brand-lockup--footer .brand-name {
+      font-size: 1.0625rem;
+      color: var(--white);
     }
 
     .logo-frame {
@@ -814,12 +847,13 @@
     }
 
     @media (max-width: 480px) {
-      .logo-frame--nav {
-        --logo-visible-h: 40px;
+      .brand-name {
+        font-size: 0.8125rem;
       }
 
-      .logo-frame--footer {
-        --logo-visible-h: 44px;
+      .brand-mark {
+        width: 30px;
+        height: 30px;
       }
 
       section {
@@ -846,9 +880,16 @@
   <!-- Navigation -->
   <div class="nav-wrapper" id="navWrapper">
     <nav class="nav">
-      <a href="#home" class="logo-slot">
-        <span class="logo-frame logo-frame--nav">
-          <img src="assets/AutoFlowDevelopers_Logo.png" alt="Auto Flow Developers" class="logo-img">
+      <a href="#home" class="logo-slot" aria-label="Houston Review Automations home">
+        <span class="brand-lockup">
+          <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Houston Review Automations logo">
+            <path d="M9 5h30a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H22l-9 8v-8h-4a7 7 0 0 1-7-7V12a7 7 0 0 1 7-7z" fill="#BC00DD"/>
+            <text x="24" y="18" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#ffffff">★★★★★</text>
+            <rect x="10" y="23" width="28" height="3.4" rx="1.7" fill="#ffffff"/>
+            <rect x="10" y="28.5" width="20" height="3.4" rx="1.7" fill="#ffffff"/>
+            <rect x="10" y="34" width="11" height="3.4" rx="1.7" fill="#2589BD"/>
+          </svg>
+          <span class="brand-name">Houston Review Automations</span>
         </span>
       </a>
       <ul class="nav-links">
@@ -879,9 +920,9 @@
   <section class="hero" id="home">
     <div class="hero-inner">
       <div class="hero-content reveal">
-        <span class="pill">AI-Powered Review Automation</span>
-        <h1>Turn every job into a 5-star review.</h1>
-        <p>FiveStar automatically follows up with your customers so you never have to chase a review again.</p>
+        <span class="pill">Intelligent Review Automation</span>
+        <h1>Turn every completed job into a 5-star review.</h1>
+        <p>We automatically follow up with your customers at the right moment, so you can build a standout reputation without ever chasing a review again.</p>
         <div class="hero-buttons">
           <a href="#contact" class="btn btn-primary">Get Started</a>
           <a href="#features" class="btn btn-ghost">See How It Works</a>
@@ -891,11 +932,11 @@
         <div class="phone-mockup">
           <div class="phone-screen">
             <div class="phone-header">
-              <span>FiveStar</span>
+              <span>Houston Review Automations</span>
             </div>
-            <div class="message-bubble">Hi Mike! Thanks for choosing us for your AC repair today. Mind leaving a quick review?</div>
-            <div class="message-bubble">It takes 30 seconds and helps us a ton 🙏</div>
-            <div class="message-bubble">Here's your link: review.fivestar.io/mike</div>
+            <div class="message-bubble">Hi Mike, thank you for choosing us for your AC repair today. Would you mind sharing a quick review of your experience?</div>
+            <div class="message-bubble">It only takes 30 seconds and means a great deal to our team.</div>
+            <div class="message-bubble">Here is your review link: htxreviews.com/mike</div>
             <div class="typing-indicator">
               <span></span><span></span><span></span>
             </div>
@@ -915,28 +956,28 @@
   <!-- Features -->
   <section class="features" id="features">
     <div class="container">
-      <h2 class="section-title reveal">Everything you need. Nothing you don't.</h2>
+      <h2 class="section-title reveal">Everything you need. Nothing you don&apos;t.</h2>
       <div class="features-grid">
         <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
-          <h3>Automated follow-up texts</h3>
-          <p>After every job, FiveStar sends a friendly text on your behalf — sit back and let the reviews roll in.</p>
+          <h3>Automated follow-up messaging</h3>
+          <p>After every completed job, we send a warm, professional text on your behalf, so the reviews come in while you focus on your work.</p>
         </div>
         <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           </div>
           <h3>Personalized review links</h3>
-          <p>Each message includes a direct link to your preffered review platform. Google? Yelp? Thumbtack? We've got you covered.</p>
+          <p>Every message includes a direct link to your preferred review platform, whether that&apos;s Google, Yelp, or Thumbtack. We make leaving a review effortless.</p>
         </div>
         <div class="feature-card reveal">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </div>
-          <h3>Works for any type of business</h3>
-          <p>We work with you personally to get you set up and running. You're great at what you do — let's make sure the world knows it.</p>
+          <h3>Built for any type of business</h3>
+          <p>We work with you personally to get everything set up and running. You&apos;re excellent at what you do; let&apos;s make sure your reputation reflects it.</p>
         </div>
       </div>
     </div>
@@ -945,13 +986,13 @@
   <!-- Testimonials -->
   <section class="testimonials" id="testimonials">
     <div class="container">
-      <h2 class="section-title reveal">Don't just take our word for it.</h2>
+      <h2 class="section-title reveal">Don&apos;t just take our word for it.</h2>
       <div class="testimonials-grid">
         <div class="testimonial-card reveal">
           <div class="testimonial-stars">
             <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
           </div>
-          <blockquote>"I was skeptical at first, but I'm blown away by the results. I went from 5 reviews to 85 in a month."</blockquote>
+          <blockquote>&ldquo;I was skeptical at first, but the results speak for themselves. We went from 5 reviews to 85 in a single month.&rdquo;</blockquote>
           <div class="testimonial-author">
             <strong>John M.</strong>
             HVAC Repair Services Owner, Spring TX
@@ -961,7 +1002,7 @@
           <div class="testimonial-stars">
             <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
           </div>
-          <blockquote>"I'm usually pretty strict about spending money on tools, but this was so cheap to pass up. Credibility comes from reviews and I was shocked at how many customers just needed a simple text"</blockquote>
+          <blockquote>&ldquo;I&apos;m usually careful about spending on new tools, but this was too valuable to pass up. Credibility comes from reviews, and I was amazed how many customers simply needed a friendly reminder.&rdquo;</blockquote>
           <div class="testimonial-author">
             <strong>Rupal M.</strong>
             Preserve Physical Therapy, Tomball TX
@@ -971,7 +1012,7 @@
           <div class="testimonial-stars">
             <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
           </div>
-          <blockquote>"Five stars for FiveStar"</blockquote>
+          <blockquote>&ldquo;Five stars all around. Simple to use, and it delivers exactly what it promises.&rdquo;</blockquote>
           <div class="testimonial-author">
             <strong>Abani P.</strong>
             IT Services, The Woodlands TX
@@ -984,9 +1025,9 @@
   <!-- CTA -->
   <section class="cta reveal" id="cta">
     <div class="container">
-      <h2>Ready to fill your inbox with 5-star reviews?</h2>
+      <h2>Ready to build a reputation full of 5-star reviews?</h2>
       <a href="#contact" class="btn btn-primary btn-lg">Get Started</a>
-      <p class="cta-trust">No contracts. No tech headaches. Just results.</p>
+      <p class="cta-trust">No contracts. No technical setup. Just measurable results.</p>
     </div>
   </section>
 
@@ -995,14 +1036,14 @@
     <div class="container">
       <div class="reveal">
         <h2 id="about-heading">About Us</h2>
-        <p>Auto Flow Developers builds tools that help home service businesses grow without adding work. FiveStar is our flagship product — built by people who understand what it's like to finish a job and wonder if the customer will ever leave a review.</p>
+        <p>Houston Review Automations helps home service businesses grow their reputation without adding to their workload. We&apos;re a team that understands exactly what it&apos;s like to finish a job and wonder whether the customer will ever leave a review, so we built a better way to make it happen automatically.</p>
       </div>
       <div class="reveal" id="contact">
         <h2>Contact</h2>
-        <p>Ready to get started or have questions? Reach out — we respond fast.</p>
+        <p>Ready to get started, or have a few questions? Reach out and our team will respond promptly.</p>
         <div class="contact-info">
-          <a href="mailto:autoflowdevelopers@gmail.com">Email: autoflowdevelopers@gmail.com</a>
-          <a href="tel:+18327272600">Text: 832-727-2600</a>
+          <a href="mailto:mail@htxreviews.com">Email: mail@htxreviews.com</a>
+          <a href="tel:+13464428992">Text: (346) 442-8992</a>
         </div>
       </div>
     </div>
@@ -1013,12 +1054,19 @@
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="#home" class="logo-slot">
-            <span class="logo-frame logo-frame--footer">
-              <img src="assets/AutoFlowDevelopers_Logo.png" alt="Auto Flow Developers" class="logo-img">
+          <a href="#home" class="logo-slot" aria-label="Houston Review Automations home">
+            <span class="brand-lockup brand-lockup--footer">
+              <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Houston Review Automations logo">
+                <path d="M9 5h30a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7H22l-9 8v-8h-4a7 7 0 0 1-7-7V12a7 7 0 0 1 7-7z" fill="#BC00DD"/>
+                <text x="24" y="18" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#ffffff">★★★★★</text>
+                <rect x="10" y="23" width="28" height="3.4" rx="1.7" fill="#ffffff"/>
+                <rect x="10" y="28.5" width="20" height="3.4" rx="1.7" fill="#ffffff"/>
+                <rect x="10" y="34" width="11" height="3.4" rx="1.7" fill="#2589BD"/>
+              </svg>
+              <span class="brand-name">Houston Review Automations</span>
             </span>
           </a>
-          <p>We help home service businesses automate the follow-up work that grows their reputation.</p>
+          <p>We help home service businesses automate the follow-up work that builds a lasting, five-star reputation.</p>
         </div>
         <ul class="footer-links">
           <li><a href="#home">Home</a></li>
@@ -1028,12 +1076,12 @@
         </ul>
       </div>
       <div class="footer-bottom">
-        <p class="footer-sms">By providing your phone number, you agree to receive SMS messages from FiveStar and participating businesses. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help.</p>
+        <p class="footer-sms">By providing your phone number, you agree to receive SMS messages from Houston Review Automations and participating businesses. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help.</p>
         <nav class="footer-legal" aria-label="Legal">
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms &amp; Conditions</a>
         </nav>
-        <p>© 2025 Auto Flow Developers. All rights reserved.</p>
+        <p>© 2026 Houston Review Automations. All rights reserved.</p>
       </div>
     </div>
   </footer>
